@@ -20,7 +20,7 @@
 - 选定 `一爆`：烘焙圈公认的风味转折点，正是本 App 记录的核心对象（到一爆的时间、DTR），辨识度高于通用品类名。
 - 三个候选均已用 iTunes Search API 查过中英双区，无同名 App。
 - 英文名定 `FloatRoast`：取「浮风烘焙」的意象（气流把豆子浮起来），直白、可讲给不懂行的人听；曾用 `First Pop`（豆子第一次爆裂的声音），2026-11-30 弃用，改回 FloatRoast。
-- 仓与目录当前叫 `firstpop-store`（2026-11-30 建的公开仓）；英文名已改回 FloatRoast，是否一并改名为 `floatroast-store` 待定。`the1p0p` 只作 bundle ID 这类已锁定的技术标识。
+- 仓与目录 = `floatroast-store`（2026-11-30 由 `firstpop-store` 改名，GitHub 自动重定向旧地址）；`the1p0p` 只作 bundle ID 这类已锁定的技术标识，不当对外名字。
 
 ## 入口
 - `index.html` — 隐私政策页（静态，无脚本无统计），即 Pages 根地址。
