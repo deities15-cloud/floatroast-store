@@ -20,6 +20,9 @@
   .lead strong { color:var(--accent); }
   a { color:var(--accent); text-decoration:none; border-bottom:1px solid #d9c3ae; }
   code { background:#fff; border:1px solid var(--line); border-radius:4px; padding:1px 5px; font-size:14px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mid); font-weight:600; }
   footer { margin-top:56px; padding-top:18px; border-top:1px solid var(--line);
            color:var(--mid); font-size:13px; }
 </style>
@@ -27,12 +30,12 @@
 <body>
 <main>
   <h1>一爆 FloatRoast 隐私政策</h1>
-  <p class="sub">适用于 iOS 应用「一爆」（英文名 FloatRoast）　最后更新：2026 年 11 月 30 日</p>
+  <p class="sub">适用于 iOS 与 Android 应用「一爆」（英文名 FloatRoast）　最后更新：2026 年 12 月 1 日</p>
 
   <div class="lead">
     <p><strong>一句话：这款 App 不收集任何数据。</strong><br>
     它不需要注册、不需要联网、没有服务器。连接烘豆机只使用手机与机器之间的蓝牙通信，
-    烘焙记录全部保存在你的手机本地。</p>
+    烘焙记录全部保存在你的手机本地。Android 版本不声明网络权限。</p>
   </div>
 
   <h2>1. 我们不收集的信息</h2>
@@ -40,41 +43,76 @@
     <li>不收集账号、姓名、手机号、邮箱或任何身份信息（本 App 没有账号系统）</li>
     <li>不收集位置、通讯录、麦克风或健康数据；不读取你的相册内容</li>
     <li>不收集使用统计、行为分析、崩溃日志或设备标识符（没有接入任何第三方统计 SDK）</li>
-    <li>不含广告，不含跨 App 追踪，不使用广告标识符（IDFA）</li>
+    <li>不含广告，不含跨 App 追踪，不使用广告标识符（IDFA / OAID）</li>
+    <li>不上传任何数据：本 App 没有服务器</li>
   </ul>
 
-  <h2>2. 相机与相册权限的用途</h2>
+  <h2>2. 相机权限的用途</h2>
   <p>相机仅用于<strong>扫描曲线二维码</strong>（导入他人分享的烘焙曲线）：画面在设备本地解码，不拍照、不上传、不留存。
-     相册权限只用于<strong>把生成的分享图保存到你的相册</strong>——只写入、不读取，我们看不到你相册里的任何内容。</p>
+     除扫码外不会开启相机。</p>
 
   <h2>3. 蓝牙权限的用途</h2>
   <p>本 App 使用蓝牙权限的唯一目的是<strong>连接烘豆机</strong>：读取机器的温度与状态、向你下发火力与风量等烘焙控制指令。
-     这些通信只在你的手机与机器之间本地进行，<strong>不经过互联网，也不经过我们的服务器</strong>（本 App 没有服务器）。
-     不连接机器时，App 的全部功能（历史记录、曲线查看与回放、手动记录）均可在离线状态下使用。</p>
+     这些通信只在你的手机与机器之间本地进行，<strong>不经过互联网，也不经过我们的服务器</strong>（本 App 没有服务器）。</p>
+  <p>在 Android 11 及以下系统中，扫描蓝牙设备要求同时授予「位置」权限，因此本 App 在这些旧系统上会申请该权限。
+     <strong>该权限只用于发现附近的烘豆机，不读取、不使用、不上传你的真实位置</strong>（Android 12 起本 App 已声明
+     <code>neverForLocation</code>，不再需要定位）。</p>
 
-  <h2>4. 数据存放位置</h2>
-  <p>烘焙曲线、豆单、备注与设置全部保存在你的 iOS 设备本地沙盒中。我们不持有副本。
+  <h2>4. 照片保存的用途</h2>
+  <p>保存分享图时，本 App 只向系统相册<strong>写入</strong>自己生成的图片（iOS 相册、Android 的
+     <code>Pictures/一爆</code> 目录），不读取你相册里的任何内容。Android 10 及以上通过系统媒体接口写入，不申请存储权限。</p>
+
+  <h2>5. 通知与前台服务的用途（Android）</h2>
+  <p>烘焙过程中，本 App 会以<strong>前台服务</strong>保持与烘豆机的连接，并在通知栏显示一条常驻通知
+     （「正在保持与烘豆机的连接」），避免系统在烘焙中途回收进程导致记录中断。该通知可随时划掉；关闭通知权限不影响
+     离线查看历史记录。相关权限仅用于这一目的：</p>
+  <ul>
+    <li><code>POST_NOTIFICATIONS</code> — 显示烘焙进行中的通知</li>
+    <li><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_CONNECTED_DEVICE</code> — 烘焙期间维持蓝牙连接</li>
+    <li><code>WAKE_LOCK</code> — 烘焙期间防止 CPU 休眠导致采样中断</li>
+    <li><code>RECEIVE_BOOT_COMPLETED</code> — 设备重启后清理上次会话残留的前台服务状态</li>
+  </ul>
+
+  <h2>6. Android 权限清单</h2>
+  <p>Android 版本申请的全部权限及用途如下，与安装包实际声明一致：</p>
+  <table>
+    <tr><th>权限</th><th>用途</th></tr>
+    <tr><td>CAMERA</td><td>扫描曲线二维码，本地解码</td></tr>
+    <tr><td>BLUETOOTH_SCAN</td><td>发现并连接烘豆机（Android 12+）</td></tr>
+    <tr><td>BLUETOOTH_CONNECT</td><td>与已连接的烘豆机收发数据（Android 12+）</td></tr>
+    <tr><td>BLUETOOTH / BLUETOOTH_ADMIN</td><td>同上，仅用于 Android 11 及以下</td></tr>
+    <tr><td>ACCESS_FINE_LOCATION</td><td>仅 Android 11 及以下扫描蓝牙设备所需，不用于定位</td></tr>
+    <tr><td>FOREGROUND_SERVICE</td><td>烘焙期间保活，避免记录中断</td></tr>
+    <tr><td>FOREGROUND_SERVICE_CONNECTED_DEVICE</td><td>维持与烘豆机的蓝牙连接</td></tr>
+    <tr><td>POST_NOTIFICATIONS</td><td>显示烘焙进行中的常驻通知</td></tr>
+    <tr><td>WAKE_LOCK</td><td>烘焙期间防止 CPU 休眠</td></tr>
+    <tr><td>RECEIVE_BOOT_COMPLETED</td><td>重启后清理残留的前台服务状态</td></tr>
+  </table>
+  <p>除上述权限外，本 App 不申请<strong>网络访问、通讯录、短信、读取存储、后台定位、读取已安装应用列表</strong>等权限。</p>
+
+  <h2>7. 数据存放位置</h2>
+  <p>烘焙曲线、豆单、备注与设置全部保存在你的设备本地（iOS 应用沙盒 / Android 应用私有目录）。我们不持有副本。
      卸载 App 或在系统设置中清除 App 数据，即彻底删除，我们无法、也不会代为恢复。</p>
 
-  <h2>5. 你的主动导出</h2>
-  <p>你可以主动把烘焙记录导出为文件，或通过 iOS 系统分享面板发送到其他 App。
-     这一操作完全由你发起，数据直接交给接收方，不经过我们。</p>
+  <h2>8. 你的主动导出</h2>
+  <p>你可以主动把烘焙记录导出为文件，或通过系统分享面板发送到其他 App。这一操作完全由你发起，
+     数据直接交给接收方，不经过我们。</p>
 
-  <h2>6. 第三方组件</h2>
-  <p>本 App 不包含第三方广告、统计、推送、崩溃收集或云端同步的 SDK。
-     如未来版本引入任何会联网的第三方组件，本政策会先行更新，并在 App 内显著提示。</p>
+  <h2>9. 第三方组件</h2>
+  <p>本 App 不包含第三方广告、统计、推送、崩溃收集或云端同步的 SDK。二维码解码使用随安装包内置的本地识别模型，
+     不联网下载、不上传图像。如未来版本引入任何会联网的第三方组件，本政策会先行更新，并在 App 内显著提示。</p>
 
-  <h2>7. 儿童隐私</h2>
+  <h2>10. 儿童隐私</h2>
   <p>本 App 不面向儿童单独收集任何信息，也不存在任何收集行为，因此同样适用于未成年人使用。</p>
 
-  <h2>8. 数据删除请求</h2>
+  <h2>11. 数据删除请求</h2>
   <p>由于本 App 不收集、不上传、不存储任何用户数据，<strong>我们这里没有你的任何数据可以删除</strong>。
      本地数据请通过卸载 App 自行清除。</p>
 
-  <h2>9. 政策变更</h2>
+  <h2>12. 政策变更</h2>
   <p>本政策如有修改，将更新本页面的「最后更新」日期。涉及数据处理的实质性变更，会在 App 更新说明中注明。</p>
 
-  <h2>10. 联系我们</h2>
+  <h2>13. 联系我们</h2>
   <p>对本政策或隐私问题有疑问，可发送邮件至：
      <a href="mailto:deities15@outlook.com">deities15@outlook.com</a></p>
 
