@@ -4,13 +4,13 @@
 服务对象：个人开发者账号上架中国区 App Store，纯离线 App（蓝牙 BLE 连烘豆机，无服务器、无账号）。
 
 ## 已定事项（勿擅改）
-- App Store 名称：`一爆 - 烘豆曲线记录`（30 字符上限内；ASC 记录当前名称仍为「一爆」，提审前改）
+- App Store 名称：`一爆 - 烘豆曲线记录`（2026-11-30 已通过 ASC API 写入并读回确认，现为线上生效值；曾误记为「仍是「一爆」、提审前改」，已作废）
 - 英文名：`FloatRoast`（2026-11-30 定案；`First Pop` 作废。iTunes 查重中英区均无同名 App，App 内分享卡本来就印 FloatRoast，与商店一致）
 - 副标题：`连接烘豆机，实时记录与回放烘焙曲线`
 - Bundle ID：`the1p0p.app`（**已建 App 记录，永久不可改**；ASC App id 6839455786，SKU `yibao-ios`，Team `J23R9B7XV5`）
-- 联系/支持邮箱：`deities15@outlook.com`
+- 联系/支持邮箱：`floatroast@proton.me`（用户可见的唯一入口：隐私政策页与支持页）。`deities15@outlook.com` 仅用于备案/商店账号类事务，已提交的豁免与备案材料里保持该地址不变。
 - 账号类型：个人（Individual），商店页显示身份证真名
-- 分发范围：中国区。纯离线 → 走 ICP 备案豁免，不走备案
+- 分发范围：中国区。纯离线 → 首版走 ICP 备案豁免；工信部 App 备案并行推进（域名 firstpop.cn），作为上架后被复议下架的兜底
 - 价格：免费
 - 隐私政策 URL：https://deities15-cloud.github.io/floatroast-store/
 
@@ -26,7 +26,8 @@
 - `index.html` — 隐私政策页（静态，无脚本无统计），即 Pages 根地址。
 
 ## 待办
-- ICP 豁免：`icp-exemption.pdf` 填中文姓名 → 打印 → 手写签名 → 扫描，提审时随「App 审核信息」附上（本文件与 `.secrets/` 不进公开仓）。
+- ICP 豁免：`icp-exemption.pdf` 已填姓名并嵌入手写签名图（`.secrets/signature.png`，2026-11-30，无需打印扫描），提审时随「App 审核信息」附上（PDF 与 `.secrets/` 不进公开仓）。改 HTML 后需重导出：浏览器 Print to PDF（A4、preferCSSPageSize）。
+- 工信部 App 备案（腾讯云）：域名 firstpop.cn 已注册并实名通过，云资源用 150.158.179.40（包年包月，到期 2027-10-26）；备料清单见 `beian-checklist.md`。提交时机＝本轮审核结束、商店名改成 `一爆 - 烘豆曲线记录` 之后（2026-12-01 决定，不抢「域名实名满 3 天」那个点）。
 - 元数据全套（名称/副标题/描述/关键词/类别/分级/隐私标签）、截图、版本号切 1.0.0、提交 1.0 审核。
 
 ## 禁止
