@@ -30,7 +30,7 @@
 <body>
 <main>
   <h1>一爆 FloatRoast 隐私政策</h1>
-  <p class="sub">适用于 iOS 与 Android 应用「一爆」（英文名 FloatRoast）　最后更新：2026 年 12 月 6 日</p>
+  <p class="sub">适用于 iOS 与 Android 应用「一爆」（英文名 FloatRoast）　最后更新：2026 年 12 月 16 日</p>
 
   <div class="lead">
     <p><strong>一句话：这款 App 不收集任何数据。</strong><br>
@@ -41,15 +41,15 @@
   <h2>1. 我们不收集的信息</h2>
   <ul>
     <li>不收集账号、姓名、手机号、邮箱或任何身份信息（本 App 没有账号系统）</li>
-    <li>不收集位置、通讯录、麦克风或健康数据；不读取你的相册内容</li>
+    <li>不收集位置、通讯录、麦克风或健康数据；照片只在本机读取与保存，不上传</li>
     <li>不收集使用统计、行为分析、崩溃日志或设备标识符（没有接入任何第三方统计 SDK）</li>
     <li>不含广告，不含跨 App 追踪，不使用广告标识符（IDFA / OAID）</li>
     <li>不上传任何数据：本 App 没有服务器</li>
   </ul>
 
   <h2>2. 相机权限的用途</h2>
-  <p>相机仅用于<strong>扫描曲线二维码</strong>（导入他人分享的烘焙曲线）：画面在设备本地解码，不拍照、不上传、不留存。
-     除扫码外不会开启相机。</p>
+  <p>相机用于<strong>扫描曲线二维码</strong>（导入他人分享的烘焙曲线）以及<strong>拍摄生豆、熟豆照片</strong>（保存在这支豆或这锅记录上）：
+     画面与照片均在设备本地处理，不上传、不留存，也不用于其他用途。</p>
 
   <h2>3. 蓝牙权限的用途</h2>
   <p>本 App 使用蓝牙权限的唯一目的是<strong>连接烘豆机</strong>：读取机器的温度与状态、向你下发火力与风量等烘焙控制指令。
@@ -58,9 +58,10 @@
      <strong>该权限只用于发现附近的烘豆机，不读取、不使用、不上传你的真实位置</strong>（Android 12 起本 App 已声明
      <code>neverForLocation</code>，不再需要定位）。</p>
 
-  <h2>4. 照片保存的用途</h2>
+  <h2>4. 照片保存与相册的用途</h2>
   <p>保存分享图时，本 App 只向系统相册<strong>写入</strong>自己生成的图片（iOS 相册、Android 的
-     <code>Pictures/一爆</code> 目录），不读取你相册里的任何内容。Android 10 及以上通过系统媒体接口写入，不申请存储权限。</p>
+     <code>Pictures/一爆</code> 目录）。添加生豆或熟豆照片时，你可以从相册<strong>选取一张</strong>照片，仅保存在本机对应条目上；
+     不读取其他相册内容、不上传。Android 10 及以上通过系统媒体接口读写，不申请存储权限。</p>
 
   <h2>5. 通知与前台服务的用途（Android）</h2>
   <p>烘焙过程中，本 App 会以<strong>前台服务</strong>保持与烘豆机的连接，并在通知栏显示一条常驻通知
@@ -77,7 +78,7 @@
   <p>Android 版本申请的全部权限及用途如下，与安装包实际声明一致：</p>
   <table>
     <tr><th>权限</th><th>用途</th></tr>
-    <tr><td>CAMERA</td><td>扫描曲线二维码，本地解码</td></tr>
+    <tr><td>CAMERA</td><td>扫描曲线二维码、拍摄生豆/熟豆照片，本地处理</td></tr>
     <tr><td>BLUETOOTH_SCAN</td><td>发现并连接烘豆机（Android 12+）</td></tr>
     <tr><td>BLUETOOTH_CONNECT</td><td>与已连接的烘豆机收发数据（Android 12+）</td></tr>
     <tr><td>BLUETOOTH / BLUETOOTH_ADMIN</td><td>同上，仅用于 Android 11 及以下</td></tr>
